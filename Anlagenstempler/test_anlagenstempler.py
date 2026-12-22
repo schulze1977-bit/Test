@@ -1,6 +1,7 @@
 """Tests: python -m pytest"""
 import pymupdf
 import pytest
+from PIL import Image
 
 import erkennung
 import kern
@@ -142,6 +143,21 @@ def test_bild_wird_zu_pdf(tmp_path):
     assert kern.verarbeite(str(tmp_path / "foto.png"), str(tmp_path / "z.pdf"), "Anlage 1", E())
     s = pymupdf.open(tmp_path / "z.pdf")[0]
     assert s.rect.width > s.rect.height and s.search_for("Anlage 1")
+
+
+@pytest.mark.parametrize("lage, drehen", [(1, 0), (3, 180), (6, 90), (8, 270)])
+def test_handyfoto_steht_aufrecht(tmp_path, lage, drehen):
+    bild = Image.new("RGB", (400, 300), "red")
+    bild.paste("blue", (0, 0, 400, 60))             # oben blau
+    bild = bild.rotate(drehen, expand=True)
+    exif = Image.Exif()
+    exif[0x0112] = lage
+    bild.save(tmp_path / "foto.jpg", exif=exif)
+    s = kern.oeffnen(str(tmp_path / "foto.jpg"))[0]
+    assert s.rect.width > s.rect.height
+    r = pymupdf.Rect(s.get_image_info()[0]["bbox"])
+    p = s.get_pixmap().pixel(int(r.x0 + r.width / 2), int(r.y0 + r.height * 0.08))
+    assert p[2] > 200 and p[0] < 60
 
 
 def test_kennwort(tmp_path):

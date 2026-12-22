@@ -14,7 +14,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-%PY% -c "import pymupdf, PySide6.QtWidgets" >nul 2>&1
+%PY% -c "import pymupdf, PIL, PySide6.QtWidgets" >nul 2>&1
 if errorlevel 1 (
     echo Erster Start: Benoetigte Pakete werden installiert, bitte warten ...
     %PY% -m pip install -r requirements.txt

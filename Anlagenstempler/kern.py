@@ -6,6 +6,7 @@ import unicodedata
 from dataclasses import dataclass
 
 import pymupdf
+from PIL import Image
 
 pymupdf.TOOLS.mupdf_display_errors(False)
 pymupdf.TOOLS.mupdf_display_warnings(False)
@@ -122,12 +123,12 @@ def oeffnen(pfad):
             raise ValueError("PDF enthält keine Seiten")
         return doc
     ziel = pymupdf.open()
-    with open(pfad, "rb") as f:
-        lage = (pymupdf.image_profile(f.read()) or {}).get("orientation", 1)
+    with Image.open(pfad) as bild:
+        lage = bild.getexif().get(0x0112, 1)
     drehung = {3: 180, 6: 270, 8: 90}.get(lage, 0)     # Handyfotos: EXIF-Ausrichtung
     with pymupdf.open(pfad) as bild:
         for s in bild:
-            quer = (s.rect.width > s.rect.height) != (drehung in (90, 270))
+            quer = s.rect.width > s.rect.height     # berücksichtigt die Drehung bereits
             b, h = (A4[1], A4[0]) if quer else A4
             seite = ziel.new_page(width=b, height=h)
             feld = pymupdf.Rect(28, 62, b - 28, h - 28)
