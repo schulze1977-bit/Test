@@ -26,6 +26,12 @@ Der Browser öffnet sich automatisch unter `http://localhost:5000`.
 
 ---
 
+## Weitere Programme
+
+- [`Anlagenstempler/`](Anlagenstempler/README.md): Anlagen zu Schriftsätzen nummerieren, benennen und stempeln
+
+---
+
 ## Python-Skripte
 
 ```bat
