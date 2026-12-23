@@ -2,6 +2,8 @@
 
 Baukasten für eine KI-gestützte Kanzlei: 6 Zentral-Assistenten steuern den Ablauf, 25 Fachassistenten entwerfen. Ein Mensch entscheidet an zwei Stellen. Stand: 23.12.2026.
 
+**Hier anfangen:** [Pilot Privatinsolvenz](pilot-privatinsolvenz/ANLEITUNG.md)
+
 ## Ablauf
 
 ```text
