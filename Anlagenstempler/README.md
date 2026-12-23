@@ -13,6 +13,9 @@ Internet ist nur beim ersten Start für die Installation nötig.
 2. Den ganzen Ordner `Anlagenstempler` auf den Rechner kopieren.
 3. Doppelklick auf `Start-Anlagenstempler.bat`. Beim ersten Mal werden die Pakete installiert.
 
+Der Ordner darf in OneDrive liegen und auf mehreren Computern benutzt werden. Jeder Computer richtet sich beim
+ersten Start selbst ein; die Pakete liegen dann unter `C:\Users\<Name>\.anlagenstempler`.
+
 ## Bedienung
 
 1. **Art wählen:** K, B, AST, AG, PKH, nur Nummer oder eine freie Bezeichnung.
